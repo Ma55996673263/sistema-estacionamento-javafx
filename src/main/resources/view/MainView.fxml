@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="br.edu.estacionamento.controller.MainController"
+            prefWidth="900.0" prefHeight="600.0">
+
+    <center>
+        <VBox alignment="CENTER" spacing="12.0">
+            <padding>
+                <Insets top="24.0" right="24.0" bottom="24.0" left="24.0"/>
+            </padding>
+            <Label text="Sistema de Gerenciamento de Estacionamento"
+                   style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
+            <Label fx:id="lblStatusSistema"
+                   text="Carregando módulos..."
+                   style="-fx-font-size: 14px; -fx-text-fill: #555555;"/>
+        </VBox>
+    </center>
+</BorderPane>

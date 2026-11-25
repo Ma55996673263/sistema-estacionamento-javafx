@@ -1,0 +1,37 @@
+package br.edu.estacionamento;
+
+import br.edu.estacionamento.persistencia.JPAUtil;
+import javafx.application.Application;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
+
+import java.io.IOException;
+import java.net.URL;
+
+/**
+ * Classe principal da aplicação JavaFX do Sistema de Estacionamento.
+ */
+public class App extends Application {
+
+    @Override
+    public void start(Stage primaryStage) throws IOException {
+        URL fxmlLocation = getClass().getResource("/view/MainView.fxml");
+        Parent root = FXMLLoader.load(fxmlLocation);
+
+        Scene scene = new Scene(root, 900, 600);
+        primaryStage.setTitle("Sistema de Gerenciamento de Estacionamento");
+        primaryStage.setScene(scene);
+        primaryStage.show();
+    }
+
+    @Override
+    public void stop() {
+        JPAUtil.closeFactory();
+    }
+
+    public static void main(String[] args) {
+        launch(args);
+    }
+}
