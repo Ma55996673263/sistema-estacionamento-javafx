@@ -1,0 +1,40 @@
+# Pastas de build e compilação (exigido pelo trabalho)
+target/
+dist/
+build/
+out/
+
+# Arquivos compilados do Java
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+hs_err_pid*
+replay_pid*
+
+# Credenciais, senhas e variáveis de ambiente (exigido pelo trabalho)
+.env
+*.env
+*.pem
+*.key
+*secret*
+*credentials*
+application-secret.properties
+config-secret.properties
+
+# Configurações de IDEs (NetBeans, IntelliJ, Eclipse, VS Code)
+nbproject/private/
+.nb-gradle/
+.idea/
+*.iml
+*.iws
+*.ipr
+.project
+.classpath
+.settings/
+.vscode/
+
+# Sistema Operacional
+.DS_Store
+Thumbs.db
