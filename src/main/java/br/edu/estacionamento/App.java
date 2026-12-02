@@ -17,6 +17,8 @@ public class App extends Application {
 
     @Override
     public void start(Stage primaryStage) throws IOException {
+        JPAUtil.getFactory();
+        
         URL fxmlLocation = getClass().getResource("/view/MainView.fxml");
         Parent root = FXMLLoader.load(fxmlLocation);
 

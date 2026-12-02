@@ -7,14 +7,18 @@
     <persistence-unit name="EstacionamentoPU" transaction-type="RESOURCE_LOCAL">
         <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
 
-        <properties>
-            <!-- Configuração de Conexão SQLite -->
-            <property name="jakarta.persistence.jdbc.driver" value="org.sqlite.JDBC"/>
-            <property name="jakarta.persistence.jdbc.url" value="jdbc:sqlite:estacionamento.db"/>
+        <!-- Entidades do sistema. -->
+        <class>br.edu.estacionamento.model.Cliente</class>
+        <class>br.edu.estacionamento.model.Veiculo</class>
+        <class>br.edu.estacionamento.model.Vaga</class>
+        <class>br.edu.estacionamento.model.Movimentacao</class>
 
-            <!-- Configurações do Hibernate -->
+        <properties>
+            <property name="jakarta.persistence.jdbc.driver" value="org.sqlite.JDBC"/>
+            <property name="jakarta.persistence.jdbc.url" value="jdbc:sqlite:estacionamento.db?foreign_keys=on"/>
+
             <property name="hibernate.dialect" value="org.hibernate.community.dialect.SQLiteDialect"/>
-            <property name="hibernate.hbm2ddl.auto" value="update"/>
+            <property name="hibernate.hbm2ddl.auto" value="create"/>
             <property name="hibernate.show_sql" value="true"/>
             <property name="hibernate.format_sql" value="true"/>
         </properties>
