@@ -1,10 +1,12 @@
 package br.edu.estacionamento;
 
 import br.edu.estacionamento.persistencia.JPAUtil;
+import br.edu.estacionamento.repository.VagaRepository;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.stage.Stage;
 
 import java.io.IOException;
@@ -17,8 +19,17 @@ public class App extends Application {
 
     @Override
     public void start(Stage primaryStage) throws IOException {
-        JPAUtil.getFactory();
-        
+        try {
+            JPAUtil.getFactory();
+            new VagaRepository().inicializarVagasPadrao();
+        } catch (RuntimeException e) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Erro de Banco de Dados");
+            alert.setHeaderText("Não foi possível inicializar o banco de dados");
+            alert.setContentText(e.getMessage());
+            alert.showAndWait();
+        }
+
         URL fxmlLocation = getClass().getResource("/view/MainView.fxml");
         Parent root = FXMLLoader.load(fxmlLocation);
 
