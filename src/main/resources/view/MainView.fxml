@@ -2,24 +2,52 @@
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
 <?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
 <BorderPane xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="br.edu.estacionamento.controller.MainController"
-            prefWidth="900.0" prefHeight="600.0">
+            prefWidth="1180.0" prefHeight="760.0"
+            stylesheets="@../styles/app.css">
+
+    <top>
+        <VBox styleClass="app-header" spacing="5.0">
+            <padding>
+                <Insets top="22.0" right="28.0" bottom="20.0" left="28.0"/>
+            </padding>
+            <Label text="ESTACIONAMENTO" styleClass="app-eyebrow"/>
+            <Label text="Sistema de Gerenciamento" styleClass="app-title"/>
+            <Label text="Cadastros e administração da frota" styleClass="app-subtitle"/>
+        </VBox>
+    </top>
 
     <center>
-        <VBox alignment="CENTER" spacing="12.0">
-            <padding>
-                <Insets top="24.0" right="24.0" bottom="24.0" left="24.0"/>
-            </padding>
-            <Label text="Sistema de Gerenciamento de Estacionamento"
-                   style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
-            <Label fx:id="lblStatusSistema"
-                   text="Carregando módulos..."
-                   style="-fx-font-size: 14px; -fx-text-fill: #555555;"/>
-        </VBox>
+        <TabPane tabClosingPolicy="UNAVAILABLE" styleClass="main-tabs">
+            <tabs>
+                <Tab text="Clientes">
+                    <content>
+                        <fx:include fx:id="clientesView" source="ClientesView.fxml"/>
+                    </content>
+                </Tab>
+                <Tab text="Veículos" onSelectionChanged="#aoSelecionarAbaVeiculos">
+                    <content>
+                        <fx:include fx:id="veiculosView" source="VeiculosView.fxml"/>
+                    </content>
+                </Tab>
+            </tabs>
+        </TabPane>
     </center>
+
+    <bottom>
+        <HBox alignment="CENTER_LEFT" styleClass="app-footer">
+            <padding>
+                <Insets top="9.0" right="24.0" bottom="9.0" left="24.0"/>
+            </padding>
+            <Label fx:id="lblStatusSistema" text="Inicializando sistema..." styleClass="footer-text"/>
+        </HBox>
+    </bottom>
 </BorderPane>

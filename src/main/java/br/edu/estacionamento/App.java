@@ -33,7 +33,9 @@ public class App extends Application {
         URL fxmlLocation = getClass().getResource("/view/MainView.fxml");
         Parent root = FXMLLoader.load(fxmlLocation);
 
-        Scene scene = new Scene(root, 900, 600);
+        Scene scene = new Scene(root, 1180, 760);
+        primaryStage.setMinWidth(980);
+        primaryStage.setMinHeight(680);
         primaryStage.setTitle("Sistema de Gerenciamento de Estacionamento");
         primaryStage.setScene(scene);
         primaryStage.show();
