@@ -21,7 +21,7 @@
             </padding>
             <Label text="ESTACIONAMENTO" styleClass="app-eyebrow"/>
             <Label text="Sistema de Gerenciamento" styleClass="app-title"/>
-            <Label text="Cadastros e administração da frota" styleClass="app-subtitle"/>
+            <Label text="Cadastros, vagas e controle de entrada e saída" styleClass="app-subtitle"/>
         </VBox>
     </top>
 
@@ -36,6 +36,11 @@
                 <Tab text="Veículos" onSelectionChanged="#aoSelecionarAbaVeiculos">
                     <content>
                         <fx:include fx:id="veiculosView" source="VeiculosView.fxml"/>
+                    </content>
+                </Tab>
+                <Tab text="Movimentações" onSelectionChanged="#aoSelecionarAbaMovimentacoes">
+                    <content>
+                        <fx:include fx:id="movimentacoesView" source="MovimentacaoView.fxml"/>
                     </content>
                 </Tab>
             </tabs>
