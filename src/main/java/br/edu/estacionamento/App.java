@@ -1,7 +1,6 @@
 package br.edu.estacionamento;
 
 import br.edu.estacionamento.persistencia.JPAUtil;
-import br.edu.estacionamento.repository.VagaRepository;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -21,7 +20,6 @@ public class App extends Application {
     public void start(Stage primaryStage) throws IOException {
         try {
             JPAUtil.getFactory();
-            new VagaRepository().inicializarVagasPadrao();
         } catch (RuntimeException e) {
             Alert alert = new Alert(Alert.AlertType.ERROR);
             alert.setTitle("Erro de Banco de Dados");
@@ -30,12 +28,12 @@ public class App extends Application {
             alert.showAndWait();
         }
 
-        URL fxmlLocation = getClass().getResource("/view/MainView.fxml");
+        URL fxmlLocation = getClass().getResource("/view/WelcomeView.fxml");
         Parent root = FXMLLoader.load(fxmlLocation);
 
-        Scene scene = new Scene(root, 1180, 760);
-        primaryStage.setMinWidth(980);
-        primaryStage.setMinHeight(680);
+        Scene scene = new Scene(root, 1100, 700);
+        primaryStage.setMinWidth(900);
+        primaryStage.setMinHeight(600);
         primaryStage.setTitle("Sistema de Gerenciamento de Estacionamento");
         primaryStage.setScene(scene);
         primaryStage.show();

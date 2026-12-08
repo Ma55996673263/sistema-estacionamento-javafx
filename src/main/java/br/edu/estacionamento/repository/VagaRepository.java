@@ -61,32 +61,4 @@ public class VagaRepository extends BaseRepository<Vaga> {
         }, "Erro ao verificar movimentações vinculadas à vaga.");
     }
 
-    /**
-     * Cadastra um conjunto inicial de vagas caso a tabela ainda esteja vazia,
-     * persistindo todas em uma única transação JPA.
-     */
-    public void inicializarVagasPadrao() {
-        executarTransacaoSemRetorno(em -> {
-            Long total = em.createQuery("SELECT COUNT(v) FROM Vaga v", Long.class).getSingleResult();
-            if (total != null && total > 0) {
-                return;
-            }
-
-            List<Vaga> vagasIniciais = List.of(
-                    new Vaga("A01", "CARRO", STATUS_LIVRE),
-                    new Vaga("A02", "CARRO", STATUS_LIVRE),
-                    new Vaga("A03", "CARRO", STATUS_LIVRE),
-                    new Vaga("A04", "CARRO", STATUS_LIVRE),
-                    new Vaga("A05", "CARRO", STATUS_LIVRE),
-                    new Vaga("A06", "CARRO", STATUS_LIVRE),
-                    new Vaga("M01", "MOTO", STATUS_LIVRE),
-                    new Vaga("M02", "MOTO", STATUS_LIVRE),
-                    new Vaga("M03", "MOTO", STATUS_LIVRE),
-                    new Vaga("P01", "PCD", STATUS_LIVRE),
-                    new Vaga("P02", "PCD", STATUS_LIVRE)
-            );
-
-            vagasIniciais.forEach(em::persist);
-        }, "Erro ao inicializar vagas padrão do estacionamento.");
-    }
 }

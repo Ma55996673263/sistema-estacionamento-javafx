@@ -83,6 +83,8 @@ public abstract class BaseRepository<T> {
             throw e;
         } catch (RuntimeException e) {
             realizarRollback(tx);
+            System.err.println("[ERRO DE PERSISTÊNCIA] " + mensagemErro);
+            e.printStackTrace();
             throw new PersistenciaException(mensagemErro, e);
         } finally {
             if (em.isOpen()) {

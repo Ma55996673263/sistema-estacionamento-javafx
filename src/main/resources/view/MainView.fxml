@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.Tab?>
 <?import javafx.scene.control.TabPane?>
@@ -15,19 +16,27 @@
             stylesheets="@../styles/app.css">
 
     <top>
-        <VBox styleClass="app-header" spacing="5.0">
+        <HBox styleClass="app-header" alignment="CENTER_LEFT" spacing="20.0">
             <padding>
-                <Insets top="22.0" right="28.0" bottom="20.0" left="28.0"/>
+                <Insets top="20.0" right="28.0" bottom="20.0" left="28.0"/>
             </padding>
-            <Label text="ESTACIONAMENTO" styleClass="app-eyebrow"/>
-            <Label text="Sistema de Gerenciamento" styleClass="app-title"/>
-            <Label text="Cadastros, vagas e controle de entrada e saída" styleClass="app-subtitle"/>
-        </VBox>
+            <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+                <Label text="ESTACIONAMENTO" styleClass="app-eyebrow"/>
+                <Label text="Sistema de Gerenciamento" styleClass="app-title"/>
+                <Label text="Cadastros, vagas e controle de entrada e saída" styleClass="app-subtitle"/>
+            </VBox>
+            <Button text="Tela inicial" onAction="#voltarTelaInicial" styleClass="button-header"/>
+        </HBox>
     </top>
 
     <center>
         <TabPane tabClosingPolicy="UNAVAILABLE" styleClass="main-tabs">
             <tabs>
+                <Tab text="Estacionamento" onSelectionChanged="#aoSelecionarAbaEstacionamento">
+                    <content>
+                        <fx:include fx:id="estacionamentoView" source="EstacionamentoView.fxml"/>
+                    </content>
+                </Tab>
                 <Tab text="Clientes">
                     <content>
                         <fx:include fx:id="clientesView" source="ClientesView.fxml"/>

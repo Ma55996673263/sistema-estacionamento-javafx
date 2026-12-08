@@ -67,6 +67,9 @@ public class EstacionamentoService {
         if (!VagaRepository.STATUS_LIVRE.equalsIgnoreCase(vaga.getStatus())) {
             throw new IllegalArgumentException("A vaga selecionada já está ocupada.");
         }
+        if (!vagaCompativel(veiculo, vaga)) {
+            throw new IllegalArgumentException(mensagemIncompatibilidade(veiculo, vaga));
+        }
 
         if (movimentacaoRepository.buscarEmAbertoPorVeiculo(veiculo.getId()).isPresent()) {
             throw new IllegalArgumentException("O veículo " + veiculo.getPlaca() + " já está estacionado.");
@@ -74,6 +77,30 @@ public class EstacionamentoService {
 
         Movimentacao novaMovimentacao = new Movimentacao(LocalDateTime.now(), veiculo, vaga);
         return movimentacaoRepository.registrarEntrada(novaMovimentacao);
+    }
+
+    /**
+     * Verifica se o tipo de veículo pode ocupar o tipo de vaga informado.
+     * Vagas PCD são tratadas como vagas destinadas a carros, nunca a motos.
+     */
+    public boolean vagaCompativel(Veiculo veiculo, Vaga vaga) {
+        if (veiculo == null || vaga == null || veiculo.getTipo() == null || vaga.getTipo() == null) {
+            return false;
+        }
+        String tipoVeiculo = veiculo.getTipo().trim().toUpperCase();
+        String tipoVaga = vaga.getTipo().trim().toUpperCase();
+        if ("MOTO".equals(tipoVeiculo)) {
+            return "MOTO".equals(tipoVaga);
+        }
+        if ("CARRO".equals(tipoVeiculo) || "UTILITARIO".equals(tipoVeiculo)) {
+            return "CARRO".equals(tipoVaga) || "PCD".equals(tipoVaga);
+        }
+        return false;
+    }
+
+    private String mensagemIncompatibilidade(Veiculo veiculo, Vaga vaga) {
+        return "O veículo do tipo " + veiculo.getTipo().toUpperCase()
+                + " não pode ocupar uma vaga do tipo " + vaga.getTipo().toUpperCase() + ".";
     }
 
     /**
@@ -106,8 +133,11 @@ public class EstacionamentoService {
             return BigDecimal.ZERO.setScale(2, RoundingMode.HALF_UP);
         }
 
-        long minutos = Duration.between(entrada, saida).toMinutes();
-        long horasCobradas = Math.max(1L, (long) Math.ceil(minutos / 60.0));
+        Duration duracao = Duration.between(entrada, saida);
+        long segundos = duracao.getSeconds();
+        long horasCompletas = segundos / 3600;
+        boolean possuiFracaoDeHora = (segundos % 3600) > 0 || duracao.getNano() > 0;
+        long horasCobradas = Math.max(1L, horasCompletas + (possuiFracaoDeHora ? 1L : 0L));
         BigDecimal tarifaHora = obterTarifaHora(veiculo, vaga);
 
         return tarifaHora.multiply(BigDecimal.valueOf(horasCobradas)).setScale(2, RoundingMode.HALF_UP);
@@ -118,8 +148,13 @@ public class EstacionamentoService {
             return "0 min";
         }
         Duration duracao = Duration.between(entrada, saida);
-        long horas = duracao.toHours();
-        long minutos = duracao.toMinutesPart();
+        long segundos = duracao.getSeconds();
+        long minutosTotais = segundos / 60;
+        if ((segundos % 60) > 0 || duracao.getNano() > 0) {
+            minutosTotais++;
+        }
+        long horas = minutosTotais / 60;
+        long minutos = minutosTotais % 60;
         if (horas > 0) {
             return String.format("%dh %02dmin", horas, minutos);
         }

@@ -23,6 +23,10 @@ public class Vaga {
     @Column(nullable = false, length = 20)
     private String status;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "estacionamento_id")
+    private Estacionamento estacionamento;
+
     @OneToMany(mappedBy = "vaga", fetch = FetchType.LAZY)
     private List<Movimentacao> movimentacoes = new ArrayList<>();
 
@@ -46,6 +50,9 @@ public class Vaga {
 
     public String getStatus() { return status; }
     public void setStatus(String status) { this.status = status; }
+
+    public Estacionamento getEstacionamento() { return estacionamento; }
+    public void setEstacionamento(Estacionamento estacionamento) { this.estacionamento = estacionamento; }
 
     public List<Movimentacao> getMovimentacoes() { return movimentacoes; }
     public void setMovimentacoes(List<Movimentacao> movimentacoes) {

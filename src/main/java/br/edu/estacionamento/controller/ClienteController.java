@@ -4,6 +4,8 @@ import br.edu.estacionamento.model.Cliente;
 import br.edu.estacionamento.repository.ClienteRepository;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
+import javafx.beans.binding.Bindings;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
@@ -25,6 +27,7 @@ public class ClienteController {
 
     private final ClienteRepository clienteRepository = new ClienteRepository();
     private final ObservableList<Cliente> clientes = FXCollections.observableArrayList();
+    private FilteredList<Cliente> clientesFiltrados;
 
     @FXML private TableView<Cliente> tabelaClientes;
     @FXML private TableColumn<Cliente, Long> colId;
@@ -38,6 +41,8 @@ public class ClienteController {
     @FXML private TextField txtTelefone;
     @FXML private TextField txtEmail;
     @FXML private Label lblMensagem;
+    @FXML private TextField txtPesquisa;
+    @FXML private Label lblContagem;
 
     @FXML
     private void initialize() {
@@ -48,7 +53,10 @@ public class ClienteController {
                 (observable, anterior, selecionado) -> preencherFormulario(selecionado)
         );
 
-        tabelaClientes.setItems(clientes);
+        clientesFiltrados = new FilteredList<>(clientes, cliente -> true);
+        tabelaClientes.setItems(clientesFiltrados);
+        txtPesquisa.textProperty().addListener((obs, anterior, atual) -> aplicarFiltro());
+        lblContagem.textProperty().bind(Bindings.size(clientesFiltrados).asString("Exibindo %d cliente(s)"));
         atualizarDados();
     }
 
@@ -78,6 +86,15 @@ public class ClienteController {
         campo.setTextFormatter(new TextFormatter<String>(alteracao ->
                 alteracao.getControlNewText().matches("\\d{0," + limite + "}") ? alteracao : null
         ));
+    }
+
+
+    /** Pesquisa clientes por nome, CPF, telefone ou e-mail usando Lambda/Stream API. */
+    private void aplicarFiltro() {
+        String termo = txtPesquisa.getText() == null ? "" : txtPesquisa.getText().trim().toLowerCase();
+        clientesFiltrados.setPredicate(cliente -> termo.isBlank()
+                || java.util.stream.Stream.of(cliente.getNome(), cliente.getCpf(), cliente.getTelefone(), cliente.getEmail())
+                .filter(Objects::nonNull).anyMatch(valor -> valor.toLowerCase().contains(termo)));
     }
 
     /** Atualiza a ObservableList a partir dos dados persistidos. */

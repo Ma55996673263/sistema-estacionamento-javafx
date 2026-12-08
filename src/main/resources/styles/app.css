@@ -244,3 +244,96 @@
     -fx-border-radius: 6px;
     -fx-background-radius: 6px;
 }
+
+
+/* Tela de boas-vindas */
+.welcome-root {
+    -fx-background-color: linear-gradient(to bottom right, #edf3fa, #f8fafc);
+}
+
+.welcome-content {
+    -fx-background-color: white;
+    -fx-background-radius: 18px;
+    -fx-border-color: #e0e8f1;
+    -fx-border-radius: 18px;
+    -fx-effect: dropshadow(gaussian, rgba(25, 48, 75, 0.10), 24, 0.15, 0, 8);
+}
+
+.welcome-eyebrow {
+    -fx-text-fill: #4779a9;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+.welcome-title {
+    -fx-text-fill: #172d46;
+    -fx-font-size: 29px;
+    -fx-font-weight: bold;
+}
+
+.welcome-description {
+    -fx-text-fill: #64758a;
+    -fx-font-size: 14px;
+}
+
+.welcome-modules {
+    -fx-padding: 14px 0 8px 0;
+}
+
+.welcome-module {
+    -fx-background-color: #f6f9fc;
+    -fx-background-radius: 10px;
+    -fx-border-color: #e4ebf3;
+    -fx-border-radius: 10px;
+    -fx-padding: 16px 12px;
+    -fx-pref-width: 155px;
+    -fx-min-height: 112px;
+}
+
+.welcome-number {
+    -fx-text-fill: #4e80b1;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+.welcome-module-title {
+    -fx-text-fill: #263e58;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.welcome-module-description {
+    -fx-text-fill: #8291a2;
+    -fx-font-size: 10px;
+}
+
+.welcome-button {
+    -fx-font-size: 14px;
+    -fx-padding: 12px 30px;
+}
+
+.welcome-tip {
+    -fx-text-fill: #8492a2;
+    -fx-font-size: 11px;
+}
+
+.welcome-footer {
+    -fx-background-color: transparent;
+}
+
+.welcome-footer-text {
+    -fx-text-fill: #8795a5;
+    -fx-font-size: 10px;
+}
+
+.button-header {
+    -fx-background-color: rgba(255, 255, 255, 0.14);
+    -fx-border-color: rgba(255, 255, 255, 0.45);
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+    -fx-text-fill: white;
+}
+
+.button-header:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.24);
+}

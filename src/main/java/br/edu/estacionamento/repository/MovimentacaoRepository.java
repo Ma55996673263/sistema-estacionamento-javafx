@@ -98,6 +98,10 @@ public class MovimentacaoRepository extends BaseRepository<Movimentacao> {
             if (!VagaRepository.STATUS_LIVRE.equalsIgnoreCase(vagaGerenciada.getStatus())) {
                 throw new PersistenciaException("A vaga " + vagaGerenciada.getCodigo() + " já está ocupada.");
             }
+            if (!tiposCompativeis(veiculoGerenciado.getTipo(), vagaGerenciada.getTipo())) {
+                throw new PersistenciaException("O veículo do tipo " + veiculoGerenciado.getTipo()
+                        + " não pode ocupar uma vaga do tipo " + vagaGerenciada.getTipo() + ".");
+            }
 
             Long movimentacoesAbertas = em.createQuery(
                     "SELECT COUNT(m) FROM Movimentacao m WHERE m.veiculo.id = :veiculoId AND m.dataHoraSaida IS NULL",
@@ -125,6 +129,17 @@ public class MovimentacaoRepository extends BaseRepository<Movimentacao> {
             em.persist(movimentacao);
             return movimentacao;
         }, "Erro ao registrar entrada do veículo.");
+    }
+
+    private boolean tiposCompativeis(String tipoVeiculo, String tipoVaga) {
+        if (tipoVeiculo == null || tipoVaga == null) return false;
+        String veiculo = tipoVeiculo.trim().toUpperCase();
+        String vaga = tipoVaga.trim().toUpperCase();
+        if ("MOTO".equals(veiculo)) return "MOTO".equals(vaga);
+        if ("CARRO".equals(veiculo) || "UTILITARIO".equals(veiculo)) {
+            return "CARRO".equals(vaga) || "PCD".equals(vaga);
+        }
+        return false;
     }
 
     /**

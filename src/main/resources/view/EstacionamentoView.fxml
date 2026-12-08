@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="br.edu.estacionamento.controller.EstacionamentoController"
+      spacing="18.0" styleClass="page-content">
+    <padding><Insets top="24.0" right="28.0" bottom="24.0" left="28.0"/></padding>
+
+    <VBox spacing="4.0">
+        <Label text="Cadastro do estacionamento" styleClass="section-title"/>
+        <Label text="Defina o nome e a capacidade por categoria. O sistema cria e organiza as vagas automaticamente." styleClass="section-description" wrapText="true"/>
+    </VBox>
+
+    <VBox spacing="8.0" styleClass="metric-card">
+        <Label text="IDENTIFICAÇÃO" styleClass="metric-label"/>
+        <Label text="Nome do estacionamento" styleClass="field-label"/>
+        <TextField fx:id="txtNomeEstacionamento" promptText="Ex.: Estacionamento Central" maxWidth="520.0"/>
+    </VBox>
+
+    <VBox spacing="12.0" styleClass="metric-card">
+        <Label text="QUANTIDADE DE VAGAS" styleClass="metric-label"/>
+        <HBox spacing="16.0" alignment="CENTER_LEFT">
+            <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                <Label text="Carros" styleClass="field-label"/>
+                <TextField fx:id="txtQuantidadeCarros" text="0" promptText="0"/>
+            </VBox>
+            <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                <Label text="Motos" styleClass="field-label"/>
+                <TextField fx:id="txtQuantidadeMotos" text="0" promptText="0"/>
+            </VBox>
+            <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                <Label text="PCD" styleClass="field-label"/>
+                <TextField fx:id="txtQuantidadePcd" text="0" promptText="0"/>
+            </VBox>
+        </HBox>
+        <Label text="Ao aumentar uma categoria, novas vagas são geradas. A redução só é permitida quando as vagas removidas estiverem livres e sem histórico." styleClass="hint-text" wrapText="true"/>
+    </VBox>
+
+    <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="metric-card">
+        <VBox spacing="3.0" HBox.hgrow="ALWAYS">
+            <Label text="TOTAL DE VAGAS CONFIGURADAS" styleClass="metric-label"/>
+            <Label fx:id="lblTotalVagas" text="0" styleClass="metric-value"/>
+        </VBox>
+        <Label fx:id="lblResumoEstacionamento" text="Nenhum estacionamento cadastrado." styleClass="section-description" wrapText="true"/>
+    </HBox>
+
+    <HBox spacing="10.0">
+        <Button text="Salvar estacionamento" onAction="#salvarEstacionamento" styleClass="button-primary"/>
+        <Button text="Restaurar dados" onAction="#limparCampos" styleClass="button-secondary"/>
+    </HBox>
+    <Label fx:id="lblMensagem" text="" styleClass="form-message" wrapText="true"/>
+</VBox>

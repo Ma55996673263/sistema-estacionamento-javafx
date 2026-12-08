@@ -67,6 +67,8 @@
                     <Insets top="18.0" right="18.0" bottom="18.0" left="18.0"/>
                 </padding>
                 <Label text="Clientes cadastrados" styleClass="card-title"/>
+                <TextField fx:id="txtPesquisa" promptText="Pesquisar por nome, CPF, telefone ou e-mail..."/>
+                <Label fx:id="lblContagem" text="Exibindo 0 cliente(s)" styleClass="hint-text"/>
                 <TableView fx:id="tabelaClientes" VBox.vgrow="ALWAYS">
                     <columns>
                         <TableColumn fx:id="colId" text="ID" prefWidth="48.0"/>

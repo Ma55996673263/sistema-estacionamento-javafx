@@ -6,6 +6,8 @@ import br.edu.estacionamento.repository.ClienteRepository;
 import br.edu.estacionamento.repository.VeiculoRepository;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
+import javafx.beans.binding.Bindings;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
@@ -31,6 +33,7 @@ public class VeiculoController {
     private final ClienteRepository clienteRepository = new ClienteRepository();
     private final ObservableList<Veiculo> veiculos = FXCollections.observableArrayList();
     private final ObservableList<Cliente> clientes = FXCollections.observableArrayList();
+    private FilteredList<Veiculo> veiculosFiltrados;
 
     @FXML private TableView<Veiculo> tabelaVeiculos;
     @FXML private TableColumn<Veiculo, Long> colId;
@@ -48,6 +51,8 @@ public class VeiculoController {
     @FXML private ComboBox<String> cmbTipo;
     @FXML private ComboBox<Cliente> cmbCliente;
     @FXML private Label lblMensagem;
+    @FXML private TextField txtPesquisa;
+    @FXML private Label lblContagem;
 
     @FXML
     private void initialize() {
@@ -58,7 +63,10 @@ public class VeiculoController {
                 (observable, anterior, selecionado) -> preencherFormulario(selecionado)
         );
 
-        tabelaVeiculos.setItems(veiculos);
+        veiculosFiltrados = new FilteredList<>(veiculos, veiculo -> true);
+        tabelaVeiculos.setItems(veiculosFiltrados);
+        txtPesquisa.textProperty().addListener((obs, anterior, atual) -> aplicarFiltro());
+        lblContagem.textProperty().bind(Bindings.size(veiculosFiltrados).asString("Exibindo %d veículo(s)"));
         cmbTipo.setItems(FXCollections.observableArrayList("CARRO", "MOTO", "UTILITARIO"));
         atualizarDados();
     }
@@ -92,6 +100,17 @@ public class VeiculoController {
         campo.setTextFormatter(new TextFormatter<String>(alteracao ->
                 alteracao.getControlNewText().length() <= limite ? alteracao : null
         ));
+    }
+
+
+    /** Pesquisa por placa, modelo, marca, cor, tipo ou nome do proprietário. */
+    private void aplicarFiltro() {
+        String termo = txtPesquisa.getText() == null ? "" : txtPesquisa.getText().trim().toLowerCase();
+        veiculosFiltrados.setPredicate(veiculo -> termo.isBlank()
+                || java.util.stream.Stream.of(veiculo.getPlaca(), veiculo.getModelo(), veiculo.getMarca(),
+                        veiculo.getCor(), veiculo.getTipo(),
+                        veiculo.getCliente() == null ? null : veiculo.getCliente().getNome())
+                .filter(Objects::nonNull).anyMatch(valor -> valor.toLowerCase().contains(termo)));
     }
 
     /** Recarrega clientes e veículos; usado também ao retornar à aba de veículos. */

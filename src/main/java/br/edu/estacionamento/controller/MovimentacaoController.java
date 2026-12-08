@@ -8,6 +8,8 @@ import javafx.beans.binding.Bindings;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
+import javafx.scene.control.TextField;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
@@ -39,13 +41,21 @@ public class MovimentacaoController {
 
     private final ObservableList<Veiculo> veiculosCadastrados = FXCollections.observableArrayList();
     private final ObservableList<Vaga> vagasLivres = FXCollections.observableArrayList();
+    private final ObservableList<Vaga> vagasCompativeis = FXCollections.observableArrayList();
     private final ObservableList<Vaga> todasVagas = FXCollections.observableArrayList();
     private final ObservableList<Movimentacao> movimentacoesEmAberto = FXCollections.observableArrayList();
     private final ObservableList<Movimentacao> movimentacoesFinalizadas = FXCollections.observableArrayList();
+    private FilteredList<Movimentacao> abertasFiltradas;
+    private FilteredList<Movimentacao> finalizadasFiltradas;
 
     @FXML private Label lblVagasLivres;
     @FXML private Label lblEstacionadosAgora;
     @FXML private Label lblTotalFinalizadas;
+    @FXML private Label lblFaturamento;
+    @FXML private TextField txtPesquisaAbertas;
+    @FXML private TextField txtPesquisaFinalizadas;
+    @FXML private Label lblContagemAbertas;
+    @FXML private Label lblContagemFinalizadas;
 
     @FXML private ComboBox<Veiculo> cmbVeiculo;
     @FXML private ComboBox<Vaga> cmbVaga;
@@ -112,10 +122,16 @@ public class MovimentacaoController {
 
     private void configurarColecoesEBindings() {
         cmbVeiculo.setItems(veiculosCadastrados);
-        cmbVaga.setItems(vagasLivres);
+        cmbVaga.setItems(vagasCompativeis);
         listVagas.setItems(todasVagas);
-        tabelaEmAberto.setItems(movimentacoesEmAberto);
-        tabelaFinalizadas.setItems(movimentacoesFinalizadas);
+        abertasFiltradas = new FilteredList<>(movimentacoesEmAberto, item -> true);
+        finalizadasFiltradas = new FilteredList<>(movimentacoesFinalizadas, item -> true);
+        tabelaEmAberto.setItems(abertasFiltradas);
+        tabelaFinalizadas.setItems(finalizadasFiltradas);
+        txtPesquisaAbertas.textProperty().addListener((obs, anterior, atual) -> aplicarFiltroAbertas());
+        txtPesquisaFinalizadas.textProperty().addListener((obs, anterior, atual) -> aplicarFiltroFinalizadas());
+        lblContagemAbertas.textProperty().bind(Bindings.size(abertasFiltradas).asString("Exibindo %d registro(s)"));
+        lblContagemFinalizadas.textProperty().bind(Bindings.size(finalizadasFiltradas).asString("Exibindo %d registro(s)"));
 
         // Bindings para atualizar contadores em tempo real
         lblVagasLivres.textProperty().bind(Bindings.size(vagasLivres).asString());
@@ -135,6 +151,20 @@ public class MovimentacaoController {
         tabelaEmAberto.getSelectionModel().selectedItemProperty().addListener(
                 (obs, anterior, selecionada) -> atualizarResumoSaida(selecionada)
         );
+        cmbVeiculo.valueProperty().addListener((obs, anterior, selecionado) -> atualizarVagasCompativeis());
+    }
+
+    /** Exibe somente vagas livres compatíveis com o tipo do veículo selecionado. */
+    private void atualizarVagasCompativeis() {
+        Veiculo veiculo = cmbVeiculo.getValue();
+        cmbVaga.setValue(null);
+        if (veiculo == null) {
+            vagasCompativeis.clear();
+            return;
+        }
+        vagasCompativeis.setAll(vagasLivres.stream()
+                .filter(vaga -> estacionamentoService.vagaCompativel(veiculo, vaga))
+                .toList());
     }
 
     @FXML
@@ -142,16 +172,53 @@ public class MovimentacaoController {
         try {
             veiculosCadastrados.setAll(estacionamentoService.listarVeiculosCadastrados());
             vagasLivres.setAll(estacionamentoService.listarVagasLivres());
+            atualizarVagasCompativeis();
             todasVagas.setAll(estacionamentoService.listarTodasVagas());
             movimentacoesEmAberto.setAll(estacionamentoService.listarMovimentacoesEmAberto());
             movimentacoesFinalizadas.setAll(estacionamentoService.listarMovimentacoesFinalizadas());
 
             tabelaEmAberto.refresh();
             tabelaFinalizadas.refresh();
+            atualizarFaturamento();
+            aplicarFiltroAbertas();
+            aplicarFiltroFinalizadas();
             atualizarResumoSaida(tabelaEmAberto.getSelectionModel().getSelectedItem());
         } catch (RuntimeException e) {
             mostrarErro("Não foi possível carregar os dados do estacionamento", e);
         }
+    }
+
+
+    /** Filtra tickets em aberto por placa, modelo, cliente ou vaga. */
+    private void aplicarFiltroAbertas() {
+        String termo = textoPesquisa(txtPesquisaAbertas);
+        abertasFiltradas.setPredicate(m -> termo.isBlank()
+                || java.util.stream.Stream.of(m.getVeiculo().getPlaca(), m.getVeiculo().getModelo(),
+                        m.getVeiculo().getCliente().getNome(), m.getVaga().getCodigo())
+                .filter(java.util.Objects::nonNull).anyMatch(v -> v.toLowerCase().contains(termo)));
+    }
+
+    /** Filtra o histórico por placa, vaga, ticket ou valor pago. */
+    private void aplicarFiltroFinalizadas() {
+        String termo = textoPesquisa(txtPesquisaFinalizadas);
+        finalizadasFiltradas.setPredicate(m -> termo.isBlank()
+                || java.util.stream.Stream.of(String.valueOf(m.getId()), m.getVeiculo().getPlaca(),
+                        m.getVaga().getCodigo(), formatarMoeda(m.getValorTotal()),
+                        formatarDataHora(m.getDataHoraSaida()))
+                .filter(java.util.Objects::nonNull).anyMatch(v -> v.toLowerCase().contains(termo)));
+    }
+
+    private String textoPesquisa(TextField campo) {
+        return campo.getText() == null ? "" : campo.getText().trim().toLowerCase();
+    }
+
+    /** Soma os valores pagos das movimentações finalizadas com Stream API. */
+    private void atualizarFaturamento() {
+        BigDecimal total = movimentacoesFinalizadas.stream()
+                .map(Movimentacao::getValorTotal)
+                .filter(java.util.Objects::nonNull)
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
+        lblFaturamento.setText(formatarMoeda(total));
     }
 
     @FXML

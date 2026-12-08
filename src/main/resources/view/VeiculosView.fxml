@@ -73,6 +73,8 @@
                     <Insets top="18.0" right="18.0" bottom="18.0" left="18.0"/>
                 </padding>
                 <Label text="Veículos cadastrados" styleClass="card-title"/>
+                <TextField fx:id="txtPesquisa" promptText="Pesquisar por placa, modelo, marca, tipo ou cliente..."/>
+                <Label fx:id="lblContagem" text="Exibindo 0 veículo(s)" styleClass="hint-text"/>
                 <TableView fx:id="tabelaVeiculos" VBox.vgrow="ALWAYS">
                     <columns>
                         <TableColumn fx:id="colId" text="ID" prefWidth="42.0"/>

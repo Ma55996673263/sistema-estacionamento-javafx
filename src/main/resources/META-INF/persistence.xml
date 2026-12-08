@@ -11,6 +11,7 @@
         <class>br.edu.estacionamento.model.Cliente</class>
         <class>br.edu.estacionamento.model.Veiculo</class>
         <class>br.edu.estacionamento.model.Vaga</class>
+        <class>br.edu.estacionamento.model.Estacionamento</class>
         <class>br.edu.estacionamento.model.Movimentacao</class>
 
         <properties>

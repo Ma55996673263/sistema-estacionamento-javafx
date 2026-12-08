@@ -10,6 +10,7 @@
 <?import javafx.scene.control.TabPane?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
@@ -39,9 +40,13 @@
                 <Label text="ESTACIONADOS AGORA" styleClass="metric-label"/>
                 <Label fx:id="lblEstacionadosAgora" text="0" styleClass="metric-value"/>
             </VBox>
-            <VBox styleClass="metric-card" minWidth="155.0">
+            <VBox styleClass="metric-card" minWidth="135.0">
                 <Label text="SAÍDAS REGISTRADAS" styleClass="metric-label"/>
                 <Label fx:id="lblTotalFinalizadas" text="0" styleClass="metric-value"/>
+            </VBox>
+            <VBox styleClass="metric-card" minWidth="150.0">
+                <Label text="FATURAMENTO TOTAL" styleClass="metric-label"/>
+                <Label fx:id="lblFaturamento" text="R$ 0,00" styleClass="metric-value"/>
             </VBox>
         </HBox>
     </HBox>
@@ -106,6 +111,8 @@
                                     <padding>
                                         <Insets top="10.0"/>
                                     </padding>
+                                    <TextField fx:id="txtPesquisaAbertas" promptText="Pesquisar por placa, modelo, cliente ou vaga..."/>
+                                    <Label fx:id="lblContagemAbertas" text="Exibindo 0 registro(s)" styleClass="hint-text"/>
                                     <TableView fx:id="tabelaEmAberto" VBox.vgrow="ALWAYS">
                                         <columns>
                                             <TableColumn fx:id="colAbertoId" text="Ticket" prefWidth="55.0"/>
@@ -131,6 +138,8 @@
                                     <padding>
                                         <Insets top="10.0"/>
                                     </padding>
+                                    <TextField fx:id="txtPesquisaFinalizadas" promptText="Pesquisar por ticket, placa, vaga, data ou valor..."/>
+                                    <Label fx:id="lblContagemFinalizadas" text="Exibindo 0 registro(s)" styleClass="hint-text"/>
                                     <TableView fx:id="tabelaFinalizadas" VBox.vgrow="ALWAYS">
                                         <columns>
                                             <TableColumn fx:id="colFinId" text="Ticket" prefWidth="55.0"/>
