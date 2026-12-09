@@ -163,4 +163,4 @@ As imagens abaixo apresentam separadamente a tela de boas-vindas e cada uma das 
 ---
 
 ## 12. Vídeo de Apresentação
-- **Link do vídeo demonstrativo:** *(Inserir link do YouTube / Google Drive ao finalizar a gravação)*
+[Assistir ao vídeo de apresentação no YouTube](https://youtu.be/Lr9__1owQ6Y)
